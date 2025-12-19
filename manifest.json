@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Stealth Guardian",
+  "version": "1.0",
+  "description": "Monitors page events with user-controlled settings",
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Guardian",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

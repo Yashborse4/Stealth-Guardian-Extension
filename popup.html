@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Guardian</title>
+  </head>
+  <body>
+    <div class="app">
+      <div class="header">
+        <div class="title">
+          <div class="name">Guardian</div>
+          <div class="sub" id="site">—</div>
+        </div>
+        <label class="switch">
+          <input id="enabled" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Detect</div>
+        <div class="grid">
+          <label class="row"><input type="checkbox" id="detect_visibility" />Visibility</label>
+          <label class="row"><input type="checkbox" id="detect_focus" />Focus/Blur</label>
+          <label class="row"><input type="checkbox" id="detect_clipboard" />Copy/Paste/Cut</label>
+          <label class="row"><input type="checkbox" id="detect_keyboard" />Keyboard shortcuts</label>
+          <label class="row"><input type="checkbox" id="detect_contextMenu" />Right click</label>
+          <label class="row"><input type="checkbox" id="detect_beforeUnload" />Page leave</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Block (optional)</div>
+        <div class="grid">
+          <label class="row"><input type="checkbox" id="block_paste" />Paste</label>
+          <label class="row"><input type="checkbox" id="block_copy" />Copy</label>
+          <label class="row"><input type="checkbox" id="block_cut" />Cut</label>
+          <label class="row"><input type="checkbox" id="block_contextMenu" />Right click</label>
+          <label class="row"><input type="checkbox" id="block_devtoolsShortcuts" />Devtools shortcuts</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Reporting</div>
+        <label class="row inline">
+          <input type="checkbox" id="report_enabled" />
+          <span>Send events to server</span>
+        </label>
+        <input class="input" id="report_url" placeholder="https://example.com/collect" />
+        <div class="actions">
+          <button class="btn secondary" id="clear">Clear local log</button>
+          <button class="btn" id="save">Save</button>
+        </div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
+
